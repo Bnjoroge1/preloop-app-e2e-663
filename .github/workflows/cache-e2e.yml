@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
 jobs:
   cache:
-    runs-on: [self-hosted, preloop-cache-2vcpu-4gb]
+    runs-on: [self-hosted, preloop-ubuntu-24.04-2vcpu-4gb]
     steps:
       - uses: actions/checkout@v4
       - name: Restore fixed cache
