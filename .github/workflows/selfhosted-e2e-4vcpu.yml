@@ -1,0 +1,13 @@
+name: selfhosted-e2e-4vcpu
+on:
+  workflow_dispatch:
+jobs:
+  probe4:
+    runs-on: [self-hosted, preloop-ubuntu-24.04-4vcpu-16gb]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Facts
+        run: |
+          uname -a
+          nproc
+          free -h
