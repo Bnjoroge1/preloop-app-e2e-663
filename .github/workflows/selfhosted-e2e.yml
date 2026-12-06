@@ -1,0 +1,27 @@
+name: selfhosted-e2e
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: [self-hosted, preloop-ubuntu-24.04-2vcpu-4gb]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Facts
+        run: |
+          uname -a
+          nproc
+          free -h
+          id
+          systemd-detect-virt || true
+      - name: Cache restore
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/preloop-e2e
+          key: e2e-${{ github.run_id }}
+      - name: Write cache payload
+        run: mkdir -p ~/.cache/preloop-e2e && date -u > ~/.cache/preloop-e2e/stamp && cat ~/.cache/preloop-e2e/stamp
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-facts
+          path: ~/.cache/preloop-e2e/stamp
