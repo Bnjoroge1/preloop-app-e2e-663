@@ -1,0 +1,21 @@
+name: cache-e2e
+on:
+  workflow_dispatch:
+jobs:
+  cache:
+    runs-on: [self-hosted, preloop-cache-2vcpu-4gb]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore fixed cache
+        id: restore
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/preloop-cache-e2e
+          key: cache-e2e-fixed-1
+      - name: Write payload
+        run: mkdir -p ~/.cache/preloop-cache-e2e && date -u > ~/.cache/preloop-cache-e2e/stamp && cat ~/.cache/preloop-cache-e2e/stamp
+      - name: Save fixed cache
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/preloop-cache-e2e
+          key: cache-e2e-fixed-1
