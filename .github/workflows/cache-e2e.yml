@@ -1,6 +1,11 @@
 name: cache-e2e
 on:
   workflow_dispatch:
+    inputs:
+      key:
+        description: cache key
+        required: true
+        default: cache-e2e-default
 jobs:
   cache:
     runs-on: [self-hosted, preloop-ubuntu-24.04-2vcpu-4gb]
@@ -10,7 +15,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/preloop-cache-e2e
-          key: cache-e2e-fixed-1
+          key: ${{ inputs.key }}
       - name: CACHE-HIT
         if: steps.restore.outputs.cache-hit == 'true'
         run: ls -l ~/.cache/preloop-cache-e2e && cat ~/.cache/preloop-cache-e2e/stamp
