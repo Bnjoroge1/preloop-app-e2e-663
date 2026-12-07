@@ -8,7 +8,7 @@ on:
         default: cache-e2e-default
 jobs:
   cache:
-    runs-on: [self-hosted, preloop-ubuntu-26.04-2vcpu-4gb]
+    runs-on: [self-hosted, preloop-ubuntu-26.04-2vcpu-2gb]
     steps:
       - name: Restore fixed cache
         id: restore
