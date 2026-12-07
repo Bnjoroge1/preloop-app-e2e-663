@@ -5,19 +5,20 @@ jobs:
   cache:
     runs-on: [self-hosted, preloop-ubuntu-24.04-2vcpu-4gb]
     steps:
-      - name: Host cache mounts
-        run: |
-          echo "--- /run/preloop/host"; ls -l /run/preloop/host 2>&1 || true
-          echo "--- /run/aenv/host"; ls -l /run/aenv/host 2>&1 || true
       - name: Restore fixed cache
         id: restore
         uses: actions/cache@v4
         with:
           path: ~/.cache/preloop-cache-e2e
           key: cache-e2e-fixed-1
-      - name: Report cache hit
-        run: echo "cache-hit=${{ steps.restore.outputs.cache-hit }}"
-      - name: Write payload
-        run: mkdir -p ~/.cache/preloop-cache-e2e && date -u > ~/.cache/preloop-cache-e2e/stamp && cat ~/.cache/preloop-cache-e2e/stamp
+      - name: CACHE-HIT
+        if: steps.restore.outputs.cache-hit == 'true'
+        run: ls -l ~/.cache/preloop-cache-e2e && cat ~/.cache/preloop-cache-e2e/stamp
+      - name: CACHE-MISS
+        if: steps.restore.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/preloop-cache-e2e
+          date -u > ~/.cache/preloop-cache-e2e/stamp
+          head -c 8388608 /dev/urandom > ~/.cache/preloop-cache-e2e/blob
       - name: Hold for inspection
-        run: sleep 45
+        run: sleep 40
